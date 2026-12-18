@@ -29,26 +29,33 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
-// Formulario de contacto: abre el correo del visitante con el mensaje preparado
-// (GitHub Pages no ejecuta código de servidor; se puede cambiar por Formspree u otro servicio)
+// Formulario de contacto: envío a Formspree sin salir de la página
 const form = document.querySelector('#contact-form');
 if (form) {
-  form.addEventListener('submit', (ev) => {
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
-    const data = new FormData(form);
-    const to = form.dataset.email;
-    const subject = `Consulta web: ${data.get('servicio')} - ${data.get('empresa') || data.get('nombre')}`;
-    const body = [
-      `Nombre: ${data.get('nombre')}`,
-      `Empresa: ${data.get('empresa')}`,
-      `Email: ${data.get('email')}`,
-      `Teléfono: ${data.get('telefono')}`,
-      `Servicio: ${data.get('servicio')}`,
-      '',
-      data.get('mensaje'),
-    ].join('\n');
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    const status = document.querySelector('.form-status');
-    if (status) status.textContent = 'Se ha abierto tu correo con el mensaje listo para enviar.';
+    button.disabled = true;
+    status.textContent = 'Enviando…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        form.reset();
+        status.textContent = '¡Gracias! Hemos recibido tu mensaje y te responderemos pronto.';
+      } else {
+        const data = await res.json().catch(() => ({}));
+        status.textContent = (data.errors && data.errors.map((e) => e.message).join(', '))
+          || 'No se ha podido enviar. Escríbenos a sidahmedsula7@gmail.com.';
+      }
+    } catch (err) {
+      status.textContent = 'Error de conexión. Inténtalo de nuevo o escríbenos a sidahmedsula7@gmail.com.';
+    } finally {
+      button.disabled = false;
+    }
   });
 }
