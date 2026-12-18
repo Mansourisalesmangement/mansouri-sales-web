@@ -33,7 +33,9 @@
 
     <section class="alt">
       <div class="container grid grid-2">
-        <form id="contact-form" class="form card" data-email="sidahmedsula7@gmail.com">
+        <form id="contact-form" class="form card" action="https://formspree.io/f/xrpkaaod" method="POST">
+          <input type="hidden" name="_subject" value="Nueva consulta desde la web">
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
           <label>Nombre<input name="nombre" required autocomplete="name"></label>
           <label>Empresa<input name="empresa" autocomplete="organization"></label>
           <label>Email<input type="email" name="email" required autocomplete="email"></label>
