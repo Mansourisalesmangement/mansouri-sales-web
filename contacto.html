@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Mansouri Sales Management</title>
+  <meta name="description" content="Contacta con Mansouri Sales Management para outsourcing comercial o servicios de closer de ventas en España.">
+  <link rel="canonical" href="https://www.tudominio.es/contacto.html">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Principal">
+      <a href="index.html" class="logo">Mansouri<span>.</span> Sales</a>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="servicios.html">Outsourcing</a></li>
+        <li><a href="closer.html">Closer de ventas</a></li>
+        <li><a href="contacto.html" class="btn btn-primary" aria-current="page">Hablemos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Contacto</p>
+        <h1>Cuéntanos qué necesitas.</h1>
+        <p>Respondemos en menos de 24 horas laborables.</p>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="container grid grid-2">
+        <form id="contact-form" class="form card" data-email="hola@tudominio.es">
+          <label>Nombre<input name="nombre" required autocomplete="name"></label>
+          <label>Empresa<input name="empresa" autocomplete="organization"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Teléfono<input type="tel" name="telefono" autocomplete="tel"></label>
+          <label>Me interesa
+            <select name="servicio">
+              <option>Outsourcing comercial</option>
+              <option>Closer de ventas</option>
+              <option>Consultoría / formación</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <label>Mensaje<textarea name="mensaje" required></textarea></label>
+          <button type="submit" class="btn btn-primary">Enviar consulta</button>
+          <p class="form-note">Al enviar aceptas la <a href="aviso-legal.html">política de privacidad</a>.</p>
+          <p class="form-status" role="status"></p>
+        </form>
+        <div class="card">
+          <h3>Datos de contacto</h3>
+          <p style="margin-top:12px">Email: <a href="mailto:hola@tudominio.es">hola@tudominio.es</a></p>
+          <p>Teléfono: <a href="tel:+34600000000">+34 600 000 000</a></p>
+          <p>Zona de servicio: toda España, en remoto.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year></span> Mansouri Sales Management · Outsourcing comercial en España</p>
+      <p><a href="mailto:hola@tudominio.es">hola@tudominio.es</a> · <a href="aviso-legal.html">Aviso legal y privacidad</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
