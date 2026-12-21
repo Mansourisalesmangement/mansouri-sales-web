@@ -50,10 +50,10 @@ if (form) {
       } else {
         const data = await res.json().catch(() => ({}));
         status.textContent = (data.errors && data.errors.map((e) => e.message).join(', '))
-          || 'No se ha podido enviar. Escríbenos a sidahmedsula7@gmail.com.';
+          || 'No se ha podido enviar. Escríbenos a contacto@mansourisalesmanagement.com.';
       }
     } catch (err) {
-      status.textContent = 'Error de conexión. Inténtalo de nuevo o escríbenos a sidahmedsula7@gmail.com.';
+      status.textContent = 'Error de conexión. Inténtalo de nuevo o escríbenos a contacto@mansourisalesmanagement.com.';
     } finally {
       button.disabled = false;
     }
